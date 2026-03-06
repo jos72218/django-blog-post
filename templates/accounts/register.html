@@ -1,0 +1,58 @@
+                                                              {% extends 'accounts/main.html' %} {% block title %}Registration Page{% endblock %}
+                                                              {% block content %}
+
+                                                              <div class="row">
+                                                                <div class="col-md-6 offset-md-3">
+                                                                  <div class="card card-body shadow mt-5 pt-5">
+                                                                    <form action="{% url 'register' %}" method="POST">
+                                                                      {% csrf_token %}
+                                                                      <input
+                                                                        type="text"
+                                                                        name="first_name"
+                                                                        placeholder="First Name"
+                                                                        class="form-control"
+                                                                      /><br />
+                                                                      <input
+                                                                        type="text"
+                                                                        name="last_name"
+                                                                        placeholder="Last Name"
+                                                                        class="form-control"
+                                                                      /><br />
+                                                                      <input
+                                                                        type="text"
+                                                                        name="username"
+                                                                        placeholder="Username"
+                                                                        class="form-control"
+                                                                      /><br />
+                                                                      <input
+                                                                        type="email"
+                                                                        name="email"
+                                                                        placeholder="email"
+                                                                        class="form-control"
+                                                                      /><br />
+                                                                      <input
+                                                                        type="password"
+                                                                        name="password1"
+                                                                        placeholder="Password"
+                                                                        class="form-control"
+                                                                      /><br />
+                                                                      <input
+                                                                        type="password"
+                                                                        name="password2"
+                                                                        placeholder="Confirm Password"
+                                                                        class="form-control"
+                                                                      /><br />
+                                                                      <input
+                                                                        type="submit"
+                                                                        value="Register"
+                                                                        class="form-control btn btn-primary btn-block"
+                                                                      />
+                                                                    </form>
+                                                                    <div>
+                                                                      {% for message in messages %}
+                                                                      <h5 class="italic" style="color: red">{{message}}</h5>
+                                                                      {% endfor %}
+                                                                    </div>
+                                                                  </div>
+                                                                </div>
+                                                              </div> {% endblock %}

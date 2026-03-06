@@ -1,0 +1,46 @@
+<footer class="bg-primary text-white pt-4 pb-4 mt-auto">
+  <div class="container">
+    <div class="row text-center text-md-start">
+
+      <!-- About Section -->
+      <div class="col-12 col-md-4 mb-3 mb-md-0">
+        <h5 class="fw-bold">BlogPost</h5>
+        <p class="small mb-0">Joshua Onosly Onosayiwho blog post website.</p>
+      </div>
+
+      <!-- Quick Links Section -->
+      <div class="col-12 col-md-4 mb-3 mb-md-0">
+        <h5 class="fw-bold">Quick Links</h5>
+        <ul class="list-unstyled p-0 m-0">
+          <li><a href="/" class="text-white text-decoration-none d-block py-1">Home</a></li>
+          {% if request.user.is_authenticated %}
+          <li><a href="/logout" class="text-white text-decoration-none d-block py-1">Logout</a></li>
+          {% else %}
+          <li><a href="/register" class="text-white text-decoration-none d-block py-1">Register</a></li>
+          <li><a href="/login" class="text-white text-decoration-none d-block py-1">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="col-12 col-md-4">
+        <h5 class="fw-bold">Contact Us</h5>
+        <p class="mb-1 small">
+          <a href="mailto:joshonosly@gmail.com" class="text-white text-decoration-none">
+            Email: joshonosly@gmail.com
+          </a>
+        </p>
+        <p class="mb-0 small">
+          <a href="https://wa.me/2347033321612" target="_blank" class="text-white text-decoration-none">
+            WhatsApp: +2347033321612
+          </a>
+        </p>
+      </div>
+
+    </div>
+
+    <hr class="bg-light my-3">
+
+    <p class="text-center small mb-0">&copy; 2025 BlogPost. All rights reserved.</p>
+  </div>
+</footer>

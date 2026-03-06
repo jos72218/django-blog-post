@@ -1,0 +1,103 @@
+{% extends 'accounts/main.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- POST HEADER -->
+    <div class="mb-4 text-center">
+        <h1 class="display-4 fw-bold text-primary mb-2">{{ post.title }}</h1>
+        <p class="text-muted small">
+            Posted by <strong>{{ post.user.first_name }} {{ post.user.last_name }}</strong> 
+            • {{ post.date_created|date:"M d, Y" }}
+        </p>
+    </div>
+
+    <!-- POST IMAGE -->
+    {% if post.image %}
+    <div class="text-center mb-4">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid rounded shadow-sm post-detail-img">
+    </div>
+    {% endif %}
+
+    <!-- POST CONTENT -->
+    <div class="mb-5">
+        <p class="lead text-secondary" style="white-space: pre-line;">{{ post.content|linebreaks }}</p>
+    </div>
+
+    <!-- LIKE BUTTON -->
+    <div class="d-flex align-items-center mb-5">
+        <button id="like-btn" class="btn btn-outline-primary me-3 rounded-pill px-4">
+            {% if has_liked %}❤️ Unlike{% else %}🤍 Like{% endif %}
+        </button>
+        <span id="likes-count" class="text-muted">{{ post.total_likes }} Likes</span>
+    </div>
+
+    <script>
+        const likeButton = document.getElementById("like-btn");
+        likeButton.onclick = function () {
+            fetch("{% url 'like_post' post.pk %}", {
+                method: "POST",
+                headers: { "X-CSRFToken": "{{ csrf_token }}" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("likes-count").innerText = data.likes + " Likes";
+                likeButton.innerHTML = data.liked ? "❤️ Unlike" : "🤍 Like";
+            });
+        }
+    </script>
+
+    <!-- COMMENTS SECTION -->
+    <div class="comments-section mt-5">
+        <h3 class="mb-3">Leave a Comment</h3>
+
+        <form method="POST" action="{% url 'add_comment' post.pk %}" class="mb-4">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Your name" class="form-control mb-2" required>
+            <textarea name="text" placeholder="Write your comment..." class="form-control mb-2" rows="3" required></textarea>
+            <button type="submit" class="btn btn-primary rounded-pill px-4">Submit Comment</button>
+        </form>
+
+        <h3 class="mb-3">Comments ({{ post.total_comments }})</h3>
+        {% for comment in comments %}
+        <div class="card mb-3 shadow-sm comment-card">
+            <div class="card-body">
+                <strong class="text-primary">{{ comment.name }}</strong>
+                <p class="text-secondary mb-1">{{ comment.text }}</p>
+                <small class="text-muted">{{ comment.date_commented|date:"M d, Y H:i" }}</small>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No comments yet. Be the first!</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- Custom Styles -->
+<style>
+.post-detail-img {
+    max-height: 400px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.comment-card {
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+
+.btn-outline-primary:hover {
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+</style>
+{% endblock %}

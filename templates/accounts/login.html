@@ -1,0 +1,41 @@
+{% extends 'accounts/main.html' %} {% block title %}Login Page{% endblock %} 
+{% block content %} <br /><br /><br />
+
+<div class="row">
+  <div class="col-md-6 offset-md-3">
+    <div class="card card-body shadow">
+      <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          class="form-control"
+        /><br />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          class="form-control"
+        /><br />
+        <input
+          type="submit"
+          value="Login"
+          class="form-control btn btn-primary btn-block"
+        /> <hr>
+      </form>
+        <form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div>forgot password? <a href="{% url 'reset_password' %}">Reset Password</a></div>
+</form>
+      <div>
+        {% for message in messages %}
+        <h5 class="italic" style="color: red">{{message}}</h5>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% endblock %}
+</div>

@@ -1,0 +1,51 @@
+{% extends 'accounts/main.html' %}
+{% load static %}
+
+
+{% block title %}Edit Post{% endblock %}
+
+
+{% block content %}
+<div class="container my-5">
+<h2 class="mb-4">Edit Post</h2>
+
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="mb-3">
+<label for="title" class="form-label">Title</label>
+<input type="text" name="title" id="title" class="form-control" value="{{ post.title }}">
+</div>
+<div class="mb-3">
+<label for="content" class="form-label">Content</label>
+<textarea name="content" id="content" class="form-control" rows="5">{{ post.content }}</textarea>
+</div>
+<div class="mb-3">
+<label for="image" class="form-label">Change Image</label>
+<input type="file" name="image" id="image" class="form-control">
+{% if post.image %}
+<img src="{{ post.image.url }}" alt="Current image" class="img-fluid mt-2" style="max-height:150px; object-fit:cover;">
+{% endif %}
+</div>
+<button type="submit" class="btn btn-primary">Save changes</button>
+<a href="{% url 'uploads' %}" class="btn btn-secondary">Cancel</a>
+</form>
+
+
+<hr>
+
+
+<!-- Post preview without Read more -->
+<div class="card mb-3">
+<div class="card-body">
+<h5 class="card-title">{{ post.title }}</h5>
+<p class="card-text">{{ post.content }}</p>
+
+
+{% if post.image %}
+<img src="{{ post.image.url }}" alt="Post image" class="img-fluid mt-2" style="max-height:200px; object-fit:cover;">
+{% endif %}
+</div>
+</div>
+</div>
+{% endblock %}

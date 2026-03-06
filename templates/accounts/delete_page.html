@@ -1,0 +1,31 @@
+{% extends 'accounts/main.html' %}
+{% block title %}Delete Post{% endblock %}
+{% block content %}
+<div class="container mt-5 ">
+    <div class="card shadow mt-5">
+        <div class="card-body">
+            <div class="row">
+                
+                <div class="mb-3">
+
+{% if post.image %}
+<img src="{{ post.image.url }}" alt="Current image" class="img-fluid mt-2" style="max-height:150px; object-fit:cover;">
+{% endif %}
+</div>
+                <div class="col-md-8">
+                    <small>{{post.date_created}}</small>
+                    <hr />
+                    <a class="h3" href="">{{post.title}}</a>
+                    <p class="text-justify my-3">{{post.content|linebreaksbr|truncatewords:30 }}</p>
+                </div>
+            </div>
+            <form method="post" action="{% url 'delete_confirm' post.pk %}">
+                {% csrf_token %}
+                <h5 class="text-danger">ARE YOU SURE YOU WANT TO DELETE THIS POST?</h5>
+                <button type="submit" name="yes" class="btn btn-danger">YES</button>
+                <a href="{% url 'uploads' %}" class="btn btn-secondary">NO</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

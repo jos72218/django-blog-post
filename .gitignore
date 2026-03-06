@@ -1,0 +1,45 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django stuff
+*.log
+db.sqlite3
+media/
+
+# Environment variables
+.env
+.env.*
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# VS Code
+.vscode/
+
+# Mac / Windows system files
+.DS_Store
+Thumbs.db
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Static collected files
+staticfiles/
+
+# PyCharm
+.idea/
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# Migrations (optional - keep if you want)
+# */migrations/
+# !*/migrations/__init__.py
